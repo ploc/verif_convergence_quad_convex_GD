@@ -22,6 +22,7 @@
 // grad(x) = Q x + p
 
 // Define Q and p (goal is to bound this parameters!)
+//#define Q11 2.00
 double Q11;
 double Q22;
 double Q12;
@@ -33,6 +34,10 @@ double P2;
 #define RHO   0.5
 // #define lambda 10.0
 
+/*@ axiomatic quad_params {
+      
+} */
+
 /*@ axiomatic optimal_point2 {
 
     logic real x1_opt;
@@ -42,6 +47,9 @@ double P2;
     logic real Q22;
     logic real Q12;    
 
+    axiom g_center1: 1.0 <= Q11 <= 3.0;
+    axiom g_center2: 1.0 <= Q22 <= 3.0;
+    axiom g_radius: -1.0 <= Q12 <= 1.0;
     axiom pd: Q11*Q22 - Q12*Q12 > 0.0;
 
      // FULL 2-variable logic gradient
@@ -56,11 +64,9 @@ double P2;
 
 }*/
 
+
 /*@ 
-    requires Q11 > 0.0;
-    requires Q22 > 0.0;
-    requires Q11 - \abs(Q12) > 0.0;
-    requires Q22 - \abs(Q12) > 0.0;
+    requires \true;
     assigns \nothing;
     ensures \result == g1(x1,x2); 
 */
@@ -69,10 +75,7 @@ double grad1(double x1, double x2) {
 }
 
 /*@ 
-    requires Q11 > 0.0;
-    requires Q22 > 0.0;
-    requires Q11 - \abs(Q12) > 0.0;
-    requires Q22 - \abs(Q12) > 0.0;
+    requires \true;
     assigns \nothing;
     ensures \result == g2(x1,x2); 
 */
