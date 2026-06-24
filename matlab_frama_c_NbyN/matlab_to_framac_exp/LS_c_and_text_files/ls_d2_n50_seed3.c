@@ -1,0 +1,154 @@
+#include <math.h>
+#define SQRTN 1.7320508075688774
+
+#define mu_max 10
+#define EPS_FP 4.1140909999999997e-09
+#define TOL 1.0000000000000001e-05
+#define N_IT 4103
+
+#define Q_1_1 0.22858893233621638
+#define Q_1_2 0
+#define Q_1_3 0
+#define Q_2_2 9.9928713830766451
+#define Q_2_3 0
+#define Q_3_3 132.90614048910592
+
+#define ALPHA 0.015022376270198728
+#define L 132.90614048910584
+#define m 0.22858893233623634
+#define RHO_best 0.99658103466796888
+#define RHO    0.99658103466796888
+
+/*@ lemma convergence_sound:
+    0.0 <= RHO_best <= RHO < 1.0;
+*/
+
+/*@ axiomatic SqrtScale {
+    // If norm2(step) <= c^2 * norm2(e), then norm(step) <= c * norm(e).
+    lemma sqrt_norm_bound:
+      \forall real c, real ns2, real ne2;
+        c >= 0 && ne2 >= 0 && ns2 >= 0 &&
+          ns2 <= c*c*ne2 ==>
+          \sqrt(ns2) <= c * \sqrt(ne2);
+}
+*/
+
+/*@ axiomatic optimal_point {
+    logic real x1_opt;
+    logic real x2_opt;
+    logic real x3_opt;
+    logic real P1;
+    logic real P2;
+    logic real P3;
+}
+*/
+
+/*@
+    logic real sqr(real a) = a*a;
+    logic real norm2(real a1, real a2, real a3) = sqr(a1) + sqr(a2) + sqr(a3);
+    logic real norm (real a1, real a2, real a3) = \sqrt(norm2(a1, a2, a3));
+*/
+
+/*@ axiomatic PowProps {
+    axiom pow_zero:
+      \forall real r; \pow(r,0) == 1.0;
+    axiom pow_step:
+      \forall real r; \forall integer k;
+        k >= 0 ==> \pow(r, k+1) == r * \pow(r, k);
+    axiom pow_nonneg:
+      \forall real r; \forall integer k;
+        k >= 0 && r >= 0 ==> \pow(r, k) >= 0;
+}
+*/
+
+/*@ axiomatic PowHelpers {
+    axiom pow_RHO_2:  \pow(RHO, 2)  == RHO * RHO;
+    axiom pow_RHO_4: \pow(RHO, 4) == \pow(RHO, 2) * \pow(RHO, 2);
+    axiom pow_RHO_8: \pow(RHO, 8) == \pow(RHO, 4) * \pow(RHO, 4);
+    axiom pow_RHO_16: \pow(RHO, 16) == \pow(RHO, 8) * \pow(RHO, 8);
+    axiom pow_RHO_32: \pow(RHO, 32) == \pow(RHO, 16) * \pow(RHO, 16);
+    axiom pow_RHO_64: \pow(RHO, 64) == \pow(RHO, 32) * \pow(RHO, 32);
+    axiom pow_RHO_128: \pow(RHO, 128) == \pow(RHO, 64) * \pow(RHO, 64);
+    axiom pow_RHO_256: \pow(RHO, 256) == \pow(RHO, 128) * \pow(RHO, 128);
+    axiom pow_RHO_512: \pow(RHO, 512) == \pow(RHO, 256) * \pow(RHO, 256);
+    axiom pow_RHO_1024: \pow(RHO, 1024) == \pow(RHO, 512) * \pow(RHO, 512);
+    axiom pow_RHO_2048: \pow(RHO, 2048) == \pow(RHO, 1024) * \pow(RHO, 1024);
+    axiom pow_RHO_4096: \pow(RHO, 4096) == \pow(RHO, 2048) * \pow(RHO, 2048);
+    axiom pow_RHO_4098: \pow(RHO, 4098) == \pow(RHO, 4096) * \pow(RHO, 2);
+    axiom pow_RHO_4100: \pow(RHO, 4100) == \pow(RHO, 4098) * \pow(RHO, 2);
+    axiom pow_RHO_4102: \pow(RHO, 4102) == \pow(RHO, 4100) * \pow(RHO, 2);
+    axiom pow_RHO_4103: \pow(RHO, 4103) == \pow(RHO, 4102) * RHO;
+}
+*/
+
+/*@ lemma N_IT_sufficient:
+    \pow(RHO, N_IT) * mu_max
+    + SQRTN * EPS_FP * (1 - \pow(RHO, N_IT)) / (1 - RHO)
+    <= TOL;
+*/
+
+typedef struct { double x1; double x2; double x3; } vec3;
+
+/*@
+    logic real step1(real e1, real e2, real e3)
+        = e1 - ALPHA*(Q_1_1*e1 + Q_1_2*e2 + Q_1_3*e3);
+    logic real step2(real e1, real e2, real e3)
+        = e2 - ALPHA*(Q_1_2*e1 + Q_2_2*e2 + Q_2_3*e3);
+    logic real step3(real e1, real e2, real e3)
+        = e3 - ALPHA*(Q_1_3*e1 + Q_2_3*e2 + Q_3_3*e3);
+*/
+
+/*@ axiomatic CoupledGDContraction {
+  lemma one_step_contraction_norm:
+    \forall real e1, real e2, real e3;
+      norm(step1(e1, e2, e3), step2(e1, e2, e3), step3(e1, e2, e3))
+        <= RHO_best * norm(e1, e2, e3);
+}
+*/
+
+/*@
+  requires mu >= 0.0;
+  requires 0 <= N_IT;
+  requires mu <= mu_max;
+  requires Q_1_1*x1_opt + Q_1_2*x2_opt + Q_1_3*x3_opt + P1 == 0.0;
+  requires Q_1_2*x1_opt + Q_2_2*x2_opt + Q_2_3*x3_opt + P2 == 0.0;
+  requires Q_1_3*x1_opt + Q_2_3*x2_opt + Q_3_3*x3_opt + P3 == 0.0;
+  requires norm(x1_init - x1_opt, x2_init - x2_opt, x3_init - x3_opt) <= mu;
+  requires \pow(RHO, N_IT) * mu + SQRTN * EPS_FP * (1 - \pow(RHO, N_IT)) / (1 - RHO) <= TOL;
+  assigns  \nothing;
+  ensures norm(\result.x1 - x1_opt, \result.x2 - x2_opt, \result.x3 - x3_opt)
+          <= \pow(RHO, N_IT) * mu + SQRTN * EPS_FP * (1 - \pow(RHO, N_IT)) / (1 - RHO);
+  ensures norm(\result.x1 - x1_opt, \result.x2 - x2_opt, \result.x3 - x3_opt) <= TOL;
+*/
+vec3 gradient_descent_3x3(double x1_init, double x2_init, double x3_init,
+                          double P1, double P2, double P3,
+                          double mu) {
+  vec3 out;
+  double x1 = x1_init, x1_prev = x1_init;
+  double x2 = x2_init, x2_prev = x2_init;
+  double x3 = x3_init, x3_prev = x3_init;
+  //@ ghost double B = mu;
+
+  /*@
+    loop invariant 0 <= j <= N_IT;
+    loop invariant B >= 0;
+    loop invariant B == \pow(RHO, j) * mu + SQRTN * EPS_FP * (1 - \pow(RHO, j)) / (1 - RHO);
+    loop invariant norm(x1 - x1_opt, x2 - x2_opt, x3 - x3_opt) <= B;
+    loop assigns j, x1, x2, x3, x1_prev, x2_prev, x3_prev, B;
+    loop variant N_IT - j;
+  */
+  for (int j = 0; j < N_IT; j++) {
+    x1_prev = x1; x2_prev = x2; x3_prev = x3;
+    x1 = x1_prev - ALPHA*(Q_1_1*x1_prev + Q_1_2*x2_prev + Q_1_3*x3_prev + P1);
+    x2 = x2_prev - ALPHA*(Q_1_2*x1_prev + Q_2_2*x2_prev + Q_2_3*x3_prev + P2);
+    x3 = x3_prev - ALPHA*(Q_1_3*x1_prev + Q_2_3*x2_prev + Q_3_3*x3_prev + P3);
+
+
+    //@ ghost B = RHO * B + SQRTN * EPS_FP;
+  }
+
+  out.x1 = x1;
+  out.x2 = x2;
+  out.x3 = x3;
+  return out;
+}
