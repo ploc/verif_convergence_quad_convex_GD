@@ -1,0 +1,12 @@
+== BUILDING THE DOCKER ==
+
+docker build -t quad_conv_gd .
+
+== USING DOCKER ==
+
+docker run -it -v .:/workspace quad_conv_gd bash
+rm -f experiments/LeastSquares/results/*
+rm -rf experiments/OptimInputDesign/results/*
+cd experiments/LeastSquares/src; make -j20
+cd experiments/OptimInputDesign/src; make -j20
+
