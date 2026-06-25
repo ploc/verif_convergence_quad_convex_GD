@@ -1,6 +1,6 @@
 SHELL := /bin/bash
 SOURCES := $(wildcard *.c)
-TIMEOUT = 5000
+TIMEOUT = 1500
 FRAMAC = /home/developer/.opam/4.14.1/bin/frama-c -wp -wp-prover alt-ergo,z3 -wp-model real -wp-timeout $(TIMEOUT)
 
 all: $(addprefix ../results/,$(SOURCES:.c=.run))
