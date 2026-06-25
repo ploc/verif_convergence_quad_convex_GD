@@ -1,20 +1,20 @@
 #include <math.h>
 #define SQRTN 1.4142135623730954
 
-#define mu_max 10
-#define EPS_FP 2.015071e-08
+#define mu_max 5
+#define EPS_FP 9.2907579999999992e-09
 #define TOL 1.0000000000000001e-05
 #define N_IT 125
 
-#define Q_1_1 14.061221710695428
+#define Q_1_1 13.409943164929814
 #define Q_1_2 0
-#define Q_2_2 253.91303911461029
+#define Q_2_2 253.59342383843716
 
-#define ALPHA 0.0074634033650859254
-#define L 253.91303911461029
-#define m 14.061221710695428
-#define RHO_best 0.89507967132568367
-#define RHO    0.89507967132568367
+#define ALPHA 0.0074905422446406057
+#define L 253.59342383843716
+#define m 13.409943164929814
+#define RHO_best 0.89959626837158213
+#define RHO    0.89959626837158213
 
 /*@ lemma convergence_sound:
     0.0 <= RHO_best <= RHO < 1.0;

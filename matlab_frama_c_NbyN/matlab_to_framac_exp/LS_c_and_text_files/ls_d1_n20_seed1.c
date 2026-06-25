@@ -1,20 +1,20 @@
 #include <math.h>
 #define SQRTN 1.4142135623730954
 
-#define mu_max 10
-#define EPS_FP 2.3895350000000002e-10
+#define mu_max 5
+#define EPS_FP 1.073592e-10
 #define TOL 1.0000000000000001e-05
-#define N_IT 154
+#define N_IT 115
 
-#define Q_1_1 2.0519215884360795
+#define Q_1_1 2.9019675462228216
 #define Q_1_2 0
-#define Q_2_2 45.687566919278979
+#define Q_2_2 50.78224298009296
 
-#define ALPHA 0.041894039138621796
-#define L 45.687566919278979
-#define m 2.0519215884360795
-#define RHO_best 0.91406158593749987
-#define RHO    0.91406158593749987
+#define ALPHA 0.03725490196078432
+#define L 50.78224298009296
+#define m 2.9019675462228216
+#define RHO_best 0.89190584637451176
+#define RHO    0.89190584637451176
 
 /*@ lemma convergence_sound:
     0.0 <= RHO_best <= RHO < 1.0;
@@ -63,20 +63,32 @@
     axiom pow_RHO_16: \pow(RHO, 16) == \pow(RHO, 8) * \pow(RHO, 8);
     axiom pow_RHO_32: \pow(RHO, 32) == \pow(RHO, 16) * \pow(RHO, 16);
     axiom pow_RHO_64: \pow(RHO, 64) == \pow(RHO, 32) * \pow(RHO, 32);
-    axiom pow_RHO_128: \pow(RHO, 128) == \pow(RHO, 64) * \pow(RHO, 64);
-    axiom pow_RHO_130: \pow(RHO, 130) == \pow(RHO, 128) * \pow(RHO, 2);
-    axiom pow_RHO_132: \pow(RHO, 132) == \pow(RHO, 130) * \pow(RHO, 2);
-    axiom pow_RHO_134: \pow(RHO, 134) == \pow(RHO, 132) * \pow(RHO, 2);
-    axiom pow_RHO_136: \pow(RHO, 136) == \pow(RHO, 134) * \pow(RHO, 2);
-    axiom pow_RHO_138: \pow(RHO, 138) == \pow(RHO, 136) * \pow(RHO, 2);
-    axiom pow_RHO_140: \pow(RHO, 140) == \pow(RHO, 138) * \pow(RHO, 2);
-    axiom pow_RHO_142: \pow(RHO, 142) == \pow(RHO, 140) * \pow(RHO, 2);
-    axiom pow_RHO_144: \pow(RHO, 144) == \pow(RHO, 142) * \pow(RHO, 2);
-    axiom pow_RHO_146: \pow(RHO, 146) == \pow(RHO, 144) * \pow(RHO, 2);
-    axiom pow_RHO_148: \pow(RHO, 148) == \pow(RHO, 146) * \pow(RHO, 2);
-    axiom pow_RHO_150: \pow(RHO, 150) == \pow(RHO, 148) * \pow(RHO, 2);
-    axiom pow_RHO_152: \pow(RHO, 152) == \pow(RHO, 150) * \pow(RHO, 2);
-    axiom pow_RHO_154: \pow(RHO, 154) == \pow(RHO, 152) * \pow(RHO, 2);
+    axiom pow_RHO_66: \pow(RHO, 66) == \pow(RHO, 64) * \pow(RHO, 2);
+    axiom pow_RHO_68: \pow(RHO, 68) == \pow(RHO, 66) * \pow(RHO, 2);
+    axiom pow_RHO_70: \pow(RHO, 70) == \pow(RHO, 68) * \pow(RHO, 2);
+    axiom pow_RHO_72: \pow(RHO, 72) == \pow(RHO, 70) * \pow(RHO, 2);
+    axiom pow_RHO_74: \pow(RHO, 74) == \pow(RHO, 72) * \pow(RHO, 2);
+    axiom pow_RHO_76: \pow(RHO, 76) == \pow(RHO, 74) * \pow(RHO, 2);
+    axiom pow_RHO_78: \pow(RHO, 78) == \pow(RHO, 76) * \pow(RHO, 2);
+    axiom pow_RHO_80: \pow(RHO, 80) == \pow(RHO, 78) * \pow(RHO, 2);
+    axiom pow_RHO_82: \pow(RHO, 82) == \pow(RHO, 80) * \pow(RHO, 2);
+    axiom pow_RHO_84: \pow(RHO, 84) == \pow(RHO, 82) * \pow(RHO, 2);
+    axiom pow_RHO_86: \pow(RHO, 86) == \pow(RHO, 84) * \pow(RHO, 2);
+    axiom pow_RHO_88: \pow(RHO, 88) == \pow(RHO, 86) * \pow(RHO, 2);
+    axiom pow_RHO_90: \pow(RHO, 90) == \pow(RHO, 88) * \pow(RHO, 2);
+    axiom pow_RHO_92: \pow(RHO, 92) == \pow(RHO, 90) * \pow(RHO, 2);
+    axiom pow_RHO_94: \pow(RHO, 94) == \pow(RHO, 92) * \pow(RHO, 2);
+    axiom pow_RHO_96: \pow(RHO, 96) == \pow(RHO, 94) * \pow(RHO, 2);
+    axiom pow_RHO_98: \pow(RHO, 98) == \pow(RHO, 96) * \pow(RHO, 2);
+    axiom pow_RHO_100: \pow(RHO, 100) == \pow(RHO, 98) * \pow(RHO, 2);
+    axiom pow_RHO_102: \pow(RHO, 102) == \pow(RHO, 100) * \pow(RHO, 2);
+    axiom pow_RHO_104: \pow(RHO, 104) == \pow(RHO, 102) * \pow(RHO, 2);
+    axiom pow_RHO_106: \pow(RHO, 106) == \pow(RHO, 104) * \pow(RHO, 2);
+    axiom pow_RHO_108: \pow(RHO, 108) == \pow(RHO, 106) * \pow(RHO, 2);
+    axiom pow_RHO_110: \pow(RHO, 110) == \pow(RHO, 108) * \pow(RHO, 2);
+    axiom pow_RHO_112: \pow(RHO, 112) == \pow(RHO, 110) * \pow(RHO, 2);
+    axiom pow_RHO_114: \pow(RHO, 114) == \pow(RHO, 112) * \pow(RHO, 2);
+    axiom pow_RHO_115: \pow(RHO, 115) == \pow(RHO, 114) * RHO;
 }
 */
 
@@ -110,10 +122,10 @@ typedef struct { double x1; double x2; } vec2;
   requires Q_1_1*x1_opt + Q_1_2*x2_opt + P1 == 0.0;
   requires Q_1_2*x1_opt + Q_2_2*x2_opt + P2 == 0.0;
   requires norm(x1_init - x1_opt, x2_init - x2_opt) <= mu;
-  //requires \pow(RHO, N_IT) * mu + SQRTN * EPS_FP * (1 - \pow(RHO, N_IT)) / (1 - RHO) <= TOL;
+  requires \pow(RHO, N_IT) * mu + SQRTN * EPS_FP * (1 - \pow(RHO, N_IT)) / (1 - RHO) <= TOL;
   assigns  \nothing;
-  //ensures norm(\result.x1 - x1_opt, \result.x2 - x2_opt)
-  //        <= \pow(RHO, N_IT) * mu + SQRTN * EPS_FP * (1 - \pow(RHO, N_IT)) / (1 - RHO);
+  ensures norm(\result.x1 - x1_opt, \result.x2 - x2_opt)
+          <= \pow(RHO, N_IT) * mu + SQRTN * EPS_FP * (1 - \pow(RHO, N_IT)) / (1 - RHO);
   ensures norm(\result.x1 - x1_opt, \result.x2 - x2_opt) <= TOL;
 */
 vec2 gradient_descent_2x2(double x1_init, double x2_init,

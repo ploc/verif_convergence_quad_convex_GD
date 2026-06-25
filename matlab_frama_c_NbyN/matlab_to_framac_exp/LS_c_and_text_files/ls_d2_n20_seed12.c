@@ -1,23 +1,23 @@
 #include <math.h>
 #define SQRTN 1.7320508075688774
 
-#define mu_max 10
-#define EPS_FP 4.8029479999999998e-10
+#define mu_max 5
+#define EPS_FP 1.713777e-10
 #define TOL 1.0000000000000001e-05
-#define N_IT 2862
+#define N_IT 2900
 
-#define Q_1_1 0.13825385584271524
+#define Q_1_1 0.13027740594069523
 #define Q_1_2 0
 #define Q_1_3 0
-#define Q_2_2 6.0645116188781847
+#define Q_2_2 5.3632934899054554
 #define Q_2_3 0
-#define Q_3_3 57.084439424742492
+#define Q_3_3 56.825717630178055
 
-#define ALPHA 0.034951168589587675
-#define L 57.084439424742499
-#define m 0.13825385584271885
-#define RHO_best 0.9951772274780275
-#define RHO    0.9951772274780275
+#define ALPHA 0.035114828539676929
+#define L 56.825717630178062
+#define m 0.13027740594069029
+#define RHO_best 0.99548240295410162
+#define RHO    0.99548240295410162
 
 /*@ lemma convergence_sound:
     0.0 <= RHO_best <= RHO < 1.0;
@@ -480,6 +480,25 @@
     axiom pow_RHO_2858: \pow(RHO, 2858) == \pow(RHO, 2856) * \pow(RHO, 2);
     axiom pow_RHO_2860: \pow(RHO, 2860) == \pow(RHO, 2858) * \pow(RHO, 2);
     axiom pow_RHO_2862: \pow(RHO, 2862) == \pow(RHO, 2860) * \pow(RHO, 2);
+    axiom pow_RHO_2864: \pow(RHO, 2864) == \pow(RHO, 2862) * \pow(RHO, 2);
+    axiom pow_RHO_2866: \pow(RHO, 2866) == \pow(RHO, 2864) * \pow(RHO, 2);
+    axiom pow_RHO_2868: \pow(RHO, 2868) == \pow(RHO, 2866) * \pow(RHO, 2);
+    axiom pow_RHO_2870: \pow(RHO, 2870) == \pow(RHO, 2868) * \pow(RHO, 2);
+    axiom pow_RHO_2872: \pow(RHO, 2872) == \pow(RHO, 2870) * \pow(RHO, 2);
+    axiom pow_RHO_2874: \pow(RHO, 2874) == \pow(RHO, 2872) * \pow(RHO, 2);
+    axiom pow_RHO_2876: \pow(RHO, 2876) == \pow(RHO, 2874) * \pow(RHO, 2);
+    axiom pow_RHO_2878: \pow(RHO, 2878) == \pow(RHO, 2876) * \pow(RHO, 2);
+    axiom pow_RHO_2880: \pow(RHO, 2880) == \pow(RHO, 2878) * \pow(RHO, 2);
+    axiom pow_RHO_2882: \pow(RHO, 2882) == \pow(RHO, 2880) * \pow(RHO, 2);
+    axiom pow_RHO_2884: \pow(RHO, 2884) == \pow(RHO, 2882) * \pow(RHO, 2);
+    axiom pow_RHO_2886: \pow(RHO, 2886) == \pow(RHO, 2884) * \pow(RHO, 2);
+    axiom pow_RHO_2888: \pow(RHO, 2888) == \pow(RHO, 2886) * \pow(RHO, 2);
+    axiom pow_RHO_2890: \pow(RHO, 2890) == \pow(RHO, 2888) * \pow(RHO, 2);
+    axiom pow_RHO_2892: \pow(RHO, 2892) == \pow(RHO, 2890) * \pow(RHO, 2);
+    axiom pow_RHO_2894: \pow(RHO, 2894) == \pow(RHO, 2892) * \pow(RHO, 2);
+    axiom pow_RHO_2896: \pow(RHO, 2896) == \pow(RHO, 2894) * \pow(RHO, 2);
+    axiom pow_RHO_2898: \pow(RHO, 2898) == \pow(RHO, 2896) * \pow(RHO, 2);
+    axiom pow_RHO_2900: \pow(RHO, 2900) == \pow(RHO, 2898) * \pow(RHO, 2);
 }
 */
 

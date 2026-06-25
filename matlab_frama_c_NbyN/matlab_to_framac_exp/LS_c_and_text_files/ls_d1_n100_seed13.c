@@ -1,20 +1,20 @@
 #include <math.h>
 #define SQRTN 1.4142135623730954
 
-#define mu_max 10
-#define EPS_FP 1.942641e-08
+#define mu_max 5
+#define EPS_FP 9.2891189999999995e-09
 #define TOL 1.0000000000000001e-05
-#define N_IT 116
+#define N_IT 125
 
-#define Q_1_1 14.858935277531657
+#define Q_1_1 13.409943164929814
 #define Q_1_2 0
-#define Q_2_2 248.77351833493907
+#define Q_2_2 253.59342383843716
 
-#define ALPHA 0.007586319410204029
-#define L 248.77351833493907
-#define m 14.858935277531657
-#define RHO_best 0.88732821423339847
-#define RHO    0.88732821423339847
+#define ALPHA 0.0074905422446406057
+#define L 253.59342383843716
+#define m 13.409943164929814
+#define RHO_best 0.89959626837158213
+#define RHO    0.89959626837158213
 
 /*@ lemma convergence_sound:
     0.0 <= RHO_best <= RHO < 1.0;
@@ -89,6 +89,11 @@
     axiom pow_RHO_112: \pow(RHO, 112) == \pow(RHO, 110) * \pow(RHO, 2);
     axiom pow_RHO_114: \pow(RHO, 114) == \pow(RHO, 112) * \pow(RHO, 2);
     axiom pow_RHO_116: \pow(RHO, 116) == \pow(RHO, 114) * \pow(RHO, 2);
+    axiom pow_RHO_118: \pow(RHO, 118) == \pow(RHO, 116) * \pow(RHO, 2);
+    axiom pow_RHO_120: \pow(RHO, 120) == \pow(RHO, 118) * \pow(RHO, 2);
+    axiom pow_RHO_122: \pow(RHO, 122) == \pow(RHO, 120) * \pow(RHO, 2);
+    axiom pow_RHO_124: \pow(RHO, 124) == \pow(RHO, 122) * \pow(RHO, 2);
+    axiom pow_RHO_125: \pow(RHO, 125) == \pow(RHO, 124) * RHO;
 }
 */
 

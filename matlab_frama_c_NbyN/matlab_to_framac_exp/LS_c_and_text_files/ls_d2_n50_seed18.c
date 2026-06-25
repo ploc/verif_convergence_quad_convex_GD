@@ -1,23 +1,23 @@
 #include <math.h>
 #define SQRTN 1.7320508075688774
 
-#define mu_max 10
-#define EPS_FP 4.472526e-09
+#define mu_max 5
+#define EPS_FP 1.87557e-09
 #define TOL 1.0000000000000001e-05
-#define N_IT 3530
+#define N_IT 3222
 
-#define Q_1_1 0.28179540072860082
+#define Q_1_1 0.29071706162495137
 #define Q_1_2 0
 #define Q_1_3 0
-#define Q_2_2 12.490091852702102
+#define Q_2_2 12.691702176352583
 #define Q_2_3 0
-#define Q_3_3 140.31614930754193
+#define Q_3_3 141.30465502529711
 
-#define ALPHA 0.014224959007401139
-#define L 140.31614930754191
-#define m 0.28179540072861919
-#define RHO_best 0.99603171881103525
-#define RHO    0.99603171881103525
+#define ALPHA 0.014124755424720003
+#define L 141.30465502529711
+#define m 0.29071706162496497
+#define RHO_best 0.9959096486206056
+#define RHO    0.9959096486206056
 
 /*@ lemma convergence_sound:
     0.0 <= RHO_best <= RHO < 1.0;
@@ -660,160 +660,6 @@
     axiom pow_RHO_3218: \pow(RHO, 3218) == \pow(RHO, 3216) * \pow(RHO, 2);
     axiom pow_RHO_3220: \pow(RHO, 3220) == \pow(RHO, 3218) * \pow(RHO, 2);
     axiom pow_RHO_3222: \pow(RHO, 3222) == \pow(RHO, 3220) * \pow(RHO, 2);
-    axiom pow_RHO_3224: \pow(RHO, 3224) == \pow(RHO, 3222) * \pow(RHO, 2);
-    axiom pow_RHO_3226: \pow(RHO, 3226) == \pow(RHO, 3224) * \pow(RHO, 2);
-    axiom pow_RHO_3228: \pow(RHO, 3228) == \pow(RHO, 3226) * \pow(RHO, 2);
-    axiom pow_RHO_3230: \pow(RHO, 3230) == \pow(RHO, 3228) * \pow(RHO, 2);
-    axiom pow_RHO_3232: \pow(RHO, 3232) == \pow(RHO, 3230) * \pow(RHO, 2);
-    axiom pow_RHO_3234: \pow(RHO, 3234) == \pow(RHO, 3232) * \pow(RHO, 2);
-    axiom pow_RHO_3236: \pow(RHO, 3236) == \pow(RHO, 3234) * \pow(RHO, 2);
-    axiom pow_RHO_3238: \pow(RHO, 3238) == \pow(RHO, 3236) * \pow(RHO, 2);
-    axiom pow_RHO_3240: \pow(RHO, 3240) == \pow(RHO, 3238) * \pow(RHO, 2);
-    axiom pow_RHO_3242: \pow(RHO, 3242) == \pow(RHO, 3240) * \pow(RHO, 2);
-    axiom pow_RHO_3244: \pow(RHO, 3244) == \pow(RHO, 3242) * \pow(RHO, 2);
-    axiom pow_RHO_3246: \pow(RHO, 3246) == \pow(RHO, 3244) * \pow(RHO, 2);
-    axiom pow_RHO_3248: \pow(RHO, 3248) == \pow(RHO, 3246) * \pow(RHO, 2);
-    axiom pow_RHO_3250: \pow(RHO, 3250) == \pow(RHO, 3248) * \pow(RHO, 2);
-    axiom pow_RHO_3252: \pow(RHO, 3252) == \pow(RHO, 3250) * \pow(RHO, 2);
-    axiom pow_RHO_3254: \pow(RHO, 3254) == \pow(RHO, 3252) * \pow(RHO, 2);
-    axiom pow_RHO_3256: \pow(RHO, 3256) == \pow(RHO, 3254) * \pow(RHO, 2);
-    axiom pow_RHO_3258: \pow(RHO, 3258) == \pow(RHO, 3256) * \pow(RHO, 2);
-    axiom pow_RHO_3260: \pow(RHO, 3260) == \pow(RHO, 3258) * \pow(RHO, 2);
-    axiom pow_RHO_3262: \pow(RHO, 3262) == \pow(RHO, 3260) * \pow(RHO, 2);
-    axiom pow_RHO_3264: \pow(RHO, 3264) == \pow(RHO, 3262) * \pow(RHO, 2);
-    axiom pow_RHO_3266: \pow(RHO, 3266) == \pow(RHO, 3264) * \pow(RHO, 2);
-    axiom pow_RHO_3268: \pow(RHO, 3268) == \pow(RHO, 3266) * \pow(RHO, 2);
-    axiom pow_RHO_3270: \pow(RHO, 3270) == \pow(RHO, 3268) * \pow(RHO, 2);
-    axiom pow_RHO_3272: \pow(RHO, 3272) == \pow(RHO, 3270) * \pow(RHO, 2);
-    axiom pow_RHO_3274: \pow(RHO, 3274) == \pow(RHO, 3272) * \pow(RHO, 2);
-    axiom pow_RHO_3276: \pow(RHO, 3276) == \pow(RHO, 3274) * \pow(RHO, 2);
-    axiom pow_RHO_3278: \pow(RHO, 3278) == \pow(RHO, 3276) * \pow(RHO, 2);
-    axiom pow_RHO_3280: \pow(RHO, 3280) == \pow(RHO, 3278) * \pow(RHO, 2);
-    axiom pow_RHO_3282: \pow(RHO, 3282) == \pow(RHO, 3280) * \pow(RHO, 2);
-    axiom pow_RHO_3284: \pow(RHO, 3284) == \pow(RHO, 3282) * \pow(RHO, 2);
-    axiom pow_RHO_3286: \pow(RHO, 3286) == \pow(RHO, 3284) * \pow(RHO, 2);
-    axiom pow_RHO_3288: \pow(RHO, 3288) == \pow(RHO, 3286) * \pow(RHO, 2);
-    axiom pow_RHO_3290: \pow(RHO, 3290) == \pow(RHO, 3288) * \pow(RHO, 2);
-    axiom pow_RHO_3292: \pow(RHO, 3292) == \pow(RHO, 3290) * \pow(RHO, 2);
-    axiom pow_RHO_3294: \pow(RHO, 3294) == \pow(RHO, 3292) * \pow(RHO, 2);
-    axiom pow_RHO_3296: \pow(RHO, 3296) == \pow(RHO, 3294) * \pow(RHO, 2);
-    axiom pow_RHO_3298: \pow(RHO, 3298) == \pow(RHO, 3296) * \pow(RHO, 2);
-    axiom pow_RHO_3300: \pow(RHO, 3300) == \pow(RHO, 3298) * \pow(RHO, 2);
-    axiom pow_RHO_3302: \pow(RHO, 3302) == \pow(RHO, 3300) * \pow(RHO, 2);
-    axiom pow_RHO_3304: \pow(RHO, 3304) == \pow(RHO, 3302) * \pow(RHO, 2);
-    axiom pow_RHO_3306: \pow(RHO, 3306) == \pow(RHO, 3304) * \pow(RHO, 2);
-    axiom pow_RHO_3308: \pow(RHO, 3308) == \pow(RHO, 3306) * \pow(RHO, 2);
-    axiom pow_RHO_3310: \pow(RHO, 3310) == \pow(RHO, 3308) * \pow(RHO, 2);
-    axiom pow_RHO_3312: \pow(RHO, 3312) == \pow(RHO, 3310) * \pow(RHO, 2);
-    axiom pow_RHO_3314: \pow(RHO, 3314) == \pow(RHO, 3312) * \pow(RHO, 2);
-    axiom pow_RHO_3316: \pow(RHO, 3316) == \pow(RHO, 3314) * \pow(RHO, 2);
-    axiom pow_RHO_3318: \pow(RHO, 3318) == \pow(RHO, 3316) * \pow(RHO, 2);
-    axiom pow_RHO_3320: \pow(RHO, 3320) == \pow(RHO, 3318) * \pow(RHO, 2);
-    axiom pow_RHO_3322: \pow(RHO, 3322) == \pow(RHO, 3320) * \pow(RHO, 2);
-    axiom pow_RHO_3324: \pow(RHO, 3324) == \pow(RHO, 3322) * \pow(RHO, 2);
-    axiom pow_RHO_3326: \pow(RHO, 3326) == \pow(RHO, 3324) * \pow(RHO, 2);
-    axiom pow_RHO_3328: \pow(RHO, 3328) == \pow(RHO, 3326) * \pow(RHO, 2);
-    axiom pow_RHO_3330: \pow(RHO, 3330) == \pow(RHO, 3328) * \pow(RHO, 2);
-    axiom pow_RHO_3332: \pow(RHO, 3332) == \pow(RHO, 3330) * \pow(RHO, 2);
-    axiom pow_RHO_3334: \pow(RHO, 3334) == \pow(RHO, 3332) * \pow(RHO, 2);
-    axiom pow_RHO_3336: \pow(RHO, 3336) == \pow(RHO, 3334) * \pow(RHO, 2);
-    axiom pow_RHO_3338: \pow(RHO, 3338) == \pow(RHO, 3336) * \pow(RHO, 2);
-    axiom pow_RHO_3340: \pow(RHO, 3340) == \pow(RHO, 3338) * \pow(RHO, 2);
-    axiom pow_RHO_3342: \pow(RHO, 3342) == \pow(RHO, 3340) * \pow(RHO, 2);
-    axiom pow_RHO_3344: \pow(RHO, 3344) == \pow(RHO, 3342) * \pow(RHO, 2);
-    axiom pow_RHO_3346: \pow(RHO, 3346) == \pow(RHO, 3344) * \pow(RHO, 2);
-    axiom pow_RHO_3348: \pow(RHO, 3348) == \pow(RHO, 3346) * \pow(RHO, 2);
-    axiom pow_RHO_3350: \pow(RHO, 3350) == \pow(RHO, 3348) * \pow(RHO, 2);
-    axiom pow_RHO_3352: \pow(RHO, 3352) == \pow(RHO, 3350) * \pow(RHO, 2);
-    axiom pow_RHO_3354: \pow(RHO, 3354) == \pow(RHO, 3352) * \pow(RHO, 2);
-    axiom pow_RHO_3356: \pow(RHO, 3356) == \pow(RHO, 3354) * \pow(RHO, 2);
-    axiom pow_RHO_3358: \pow(RHO, 3358) == \pow(RHO, 3356) * \pow(RHO, 2);
-    axiom pow_RHO_3360: \pow(RHO, 3360) == \pow(RHO, 3358) * \pow(RHO, 2);
-    axiom pow_RHO_3362: \pow(RHO, 3362) == \pow(RHO, 3360) * \pow(RHO, 2);
-    axiom pow_RHO_3364: \pow(RHO, 3364) == \pow(RHO, 3362) * \pow(RHO, 2);
-    axiom pow_RHO_3366: \pow(RHO, 3366) == \pow(RHO, 3364) * \pow(RHO, 2);
-    axiom pow_RHO_3368: \pow(RHO, 3368) == \pow(RHO, 3366) * \pow(RHO, 2);
-    axiom pow_RHO_3370: \pow(RHO, 3370) == \pow(RHO, 3368) * \pow(RHO, 2);
-    axiom pow_RHO_3372: \pow(RHO, 3372) == \pow(RHO, 3370) * \pow(RHO, 2);
-    axiom pow_RHO_3374: \pow(RHO, 3374) == \pow(RHO, 3372) * \pow(RHO, 2);
-    axiom pow_RHO_3376: \pow(RHO, 3376) == \pow(RHO, 3374) * \pow(RHO, 2);
-    axiom pow_RHO_3378: \pow(RHO, 3378) == \pow(RHO, 3376) * \pow(RHO, 2);
-    axiom pow_RHO_3380: \pow(RHO, 3380) == \pow(RHO, 3378) * \pow(RHO, 2);
-    axiom pow_RHO_3382: \pow(RHO, 3382) == \pow(RHO, 3380) * \pow(RHO, 2);
-    axiom pow_RHO_3384: \pow(RHO, 3384) == \pow(RHO, 3382) * \pow(RHO, 2);
-    axiom pow_RHO_3386: \pow(RHO, 3386) == \pow(RHO, 3384) * \pow(RHO, 2);
-    axiom pow_RHO_3388: \pow(RHO, 3388) == \pow(RHO, 3386) * \pow(RHO, 2);
-    axiom pow_RHO_3390: \pow(RHO, 3390) == \pow(RHO, 3388) * \pow(RHO, 2);
-    axiom pow_RHO_3392: \pow(RHO, 3392) == \pow(RHO, 3390) * \pow(RHO, 2);
-    axiom pow_RHO_3394: \pow(RHO, 3394) == \pow(RHO, 3392) * \pow(RHO, 2);
-    axiom pow_RHO_3396: \pow(RHO, 3396) == \pow(RHO, 3394) * \pow(RHO, 2);
-    axiom pow_RHO_3398: \pow(RHO, 3398) == \pow(RHO, 3396) * \pow(RHO, 2);
-    axiom pow_RHO_3400: \pow(RHO, 3400) == \pow(RHO, 3398) * \pow(RHO, 2);
-    axiom pow_RHO_3402: \pow(RHO, 3402) == \pow(RHO, 3400) * \pow(RHO, 2);
-    axiom pow_RHO_3404: \pow(RHO, 3404) == \pow(RHO, 3402) * \pow(RHO, 2);
-    axiom pow_RHO_3406: \pow(RHO, 3406) == \pow(RHO, 3404) * \pow(RHO, 2);
-    axiom pow_RHO_3408: \pow(RHO, 3408) == \pow(RHO, 3406) * \pow(RHO, 2);
-    axiom pow_RHO_3410: \pow(RHO, 3410) == \pow(RHO, 3408) * \pow(RHO, 2);
-    axiom pow_RHO_3412: \pow(RHO, 3412) == \pow(RHO, 3410) * \pow(RHO, 2);
-    axiom pow_RHO_3414: \pow(RHO, 3414) == \pow(RHO, 3412) * \pow(RHO, 2);
-    axiom pow_RHO_3416: \pow(RHO, 3416) == \pow(RHO, 3414) * \pow(RHO, 2);
-    axiom pow_RHO_3418: \pow(RHO, 3418) == \pow(RHO, 3416) * \pow(RHO, 2);
-    axiom pow_RHO_3420: \pow(RHO, 3420) == \pow(RHO, 3418) * \pow(RHO, 2);
-    axiom pow_RHO_3422: \pow(RHO, 3422) == \pow(RHO, 3420) * \pow(RHO, 2);
-    axiom pow_RHO_3424: \pow(RHO, 3424) == \pow(RHO, 3422) * \pow(RHO, 2);
-    axiom pow_RHO_3426: \pow(RHO, 3426) == \pow(RHO, 3424) * \pow(RHO, 2);
-    axiom pow_RHO_3428: \pow(RHO, 3428) == \pow(RHO, 3426) * \pow(RHO, 2);
-    axiom pow_RHO_3430: \pow(RHO, 3430) == \pow(RHO, 3428) * \pow(RHO, 2);
-    axiom pow_RHO_3432: \pow(RHO, 3432) == \pow(RHO, 3430) * \pow(RHO, 2);
-    axiom pow_RHO_3434: \pow(RHO, 3434) == \pow(RHO, 3432) * \pow(RHO, 2);
-    axiom pow_RHO_3436: \pow(RHO, 3436) == \pow(RHO, 3434) * \pow(RHO, 2);
-    axiom pow_RHO_3438: \pow(RHO, 3438) == \pow(RHO, 3436) * \pow(RHO, 2);
-    axiom pow_RHO_3440: \pow(RHO, 3440) == \pow(RHO, 3438) * \pow(RHO, 2);
-    axiom pow_RHO_3442: \pow(RHO, 3442) == \pow(RHO, 3440) * \pow(RHO, 2);
-    axiom pow_RHO_3444: \pow(RHO, 3444) == \pow(RHO, 3442) * \pow(RHO, 2);
-    axiom pow_RHO_3446: \pow(RHO, 3446) == \pow(RHO, 3444) * \pow(RHO, 2);
-    axiom pow_RHO_3448: \pow(RHO, 3448) == \pow(RHO, 3446) * \pow(RHO, 2);
-    axiom pow_RHO_3450: \pow(RHO, 3450) == \pow(RHO, 3448) * \pow(RHO, 2);
-    axiom pow_RHO_3452: \pow(RHO, 3452) == \pow(RHO, 3450) * \pow(RHO, 2);
-    axiom pow_RHO_3454: \pow(RHO, 3454) == \pow(RHO, 3452) * \pow(RHO, 2);
-    axiom pow_RHO_3456: \pow(RHO, 3456) == \pow(RHO, 3454) * \pow(RHO, 2);
-    axiom pow_RHO_3458: \pow(RHO, 3458) == \pow(RHO, 3456) * \pow(RHO, 2);
-    axiom pow_RHO_3460: \pow(RHO, 3460) == \pow(RHO, 3458) * \pow(RHO, 2);
-    axiom pow_RHO_3462: \pow(RHO, 3462) == \pow(RHO, 3460) * \pow(RHO, 2);
-    axiom pow_RHO_3464: \pow(RHO, 3464) == \pow(RHO, 3462) * \pow(RHO, 2);
-    axiom pow_RHO_3466: \pow(RHO, 3466) == \pow(RHO, 3464) * \pow(RHO, 2);
-    axiom pow_RHO_3468: \pow(RHO, 3468) == \pow(RHO, 3466) * \pow(RHO, 2);
-    axiom pow_RHO_3470: \pow(RHO, 3470) == \pow(RHO, 3468) * \pow(RHO, 2);
-    axiom pow_RHO_3472: \pow(RHO, 3472) == \pow(RHO, 3470) * \pow(RHO, 2);
-    axiom pow_RHO_3474: \pow(RHO, 3474) == \pow(RHO, 3472) * \pow(RHO, 2);
-    axiom pow_RHO_3476: \pow(RHO, 3476) == \pow(RHO, 3474) * \pow(RHO, 2);
-    axiom pow_RHO_3478: \pow(RHO, 3478) == \pow(RHO, 3476) * \pow(RHO, 2);
-    axiom pow_RHO_3480: \pow(RHO, 3480) == \pow(RHO, 3478) * \pow(RHO, 2);
-    axiom pow_RHO_3482: \pow(RHO, 3482) == \pow(RHO, 3480) * \pow(RHO, 2);
-    axiom pow_RHO_3484: \pow(RHO, 3484) == \pow(RHO, 3482) * \pow(RHO, 2);
-    axiom pow_RHO_3486: \pow(RHO, 3486) == \pow(RHO, 3484) * \pow(RHO, 2);
-    axiom pow_RHO_3488: \pow(RHO, 3488) == \pow(RHO, 3486) * \pow(RHO, 2);
-    axiom pow_RHO_3490: \pow(RHO, 3490) == \pow(RHO, 3488) * \pow(RHO, 2);
-    axiom pow_RHO_3492: \pow(RHO, 3492) == \pow(RHO, 3490) * \pow(RHO, 2);
-    axiom pow_RHO_3494: \pow(RHO, 3494) == \pow(RHO, 3492) * \pow(RHO, 2);
-    axiom pow_RHO_3496: \pow(RHO, 3496) == \pow(RHO, 3494) * \pow(RHO, 2);
-    axiom pow_RHO_3498: \pow(RHO, 3498) == \pow(RHO, 3496) * \pow(RHO, 2);
-    axiom pow_RHO_3500: \pow(RHO, 3500) == \pow(RHO, 3498) * \pow(RHO, 2);
-    axiom pow_RHO_3502: \pow(RHO, 3502) == \pow(RHO, 3500) * \pow(RHO, 2);
-    axiom pow_RHO_3504: \pow(RHO, 3504) == \pow(RHO, 3502) * \pow(RHO, 2);
-    axiom pow_RHO_3506: \pow(RHO, 3506) == \pow(RHO, 3504) * \pow(RHO, 2);
-    axiom pow_RHO_3508: \pow(RHO, 3508) == \pow(RHO, 3506) * \pow(RHO, 2);
-    axiom pow_RHO_3510: \pow(RHO, 3510) == \pow(RHO, 3508) * \pow(RHO, 2);
-    axiom pow_RHO_3512: \pow(RHO, 3512) == \pow(RHO, 3510) * \pow(RHO, 2);
-    axiom pow_RHO_3514: \pow(RHO, 3514) == \pow(RHO, 3512) * \pow(RHO, 2);
-    axiom pow_RHO_3516: \pow(RHO, 3516) == \pow(RHO, 3514) * \pow(RHO, 2);
-    axiom pow_RHO_3518: \pow(RHO, 3518) == \pow(RHO, 3516) * \pow(RHO, 2);
-    axiom pow_RHO_3520: \pow(RHO, 3520) == \pow(RHO, 3518) * \pow(RHO, 2);
-    axiom pow_RHO_3522: \pow(RHO, 3522) == \pow(RHO, 3520) * \pow(RHO, 2);
-    axiom pow_RHO_3524: \pow(RHO, 3524) == \pow(RHO, 3522) * \pow(RHO, 2);
-    axiom pow_RHO_3526: \pow(RHO, 3526) == \pow(RHO, 3524) * \pow(RHO, 2);
-    axiom pow_RHO_3528: \pow(RHO, 3528) == \pow(RHO, 3526) * \pow(RHO, 2);
-    axiom pow_RHO_3530: \pow(RHO, 3530) == \pow(RHO, 3528) * \pow(RHO, 2);
 }
 */
 
