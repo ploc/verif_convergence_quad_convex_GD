@@ -1,0 +1,10 @@
+[kernel] Parsing oid_N5_d0_3_e0_05.c (with preprocessing)
+[kernel:parser:decimal-float] oid_N5_d0_3_e0_05.c:166: Warning: 
+  Floating-point constant 3.9279878279015898 is not represented exactly. Will use 0x1.f6c84e1df6322p1.
+  (warn-once: no further messages from category 'parser:decimal-float' will be emitted)
+[wp] Running WP plugin...
+[wp] Warning: Missing RTE guards
+[wp] 1 goal scheduled
+[wp] Proved goals:    1 / 1
+  Qed:               0
+  Alt-Ergo 2.6.2:    1 (637ms)

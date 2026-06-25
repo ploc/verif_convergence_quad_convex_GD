@@ -1,0 +1,14 @@
+[kernel] Parsing oid_N20_d0_e0_005.c (with preprocessing)
+[kernel:parser:decimal-float] oid_N20_d0_e0_005.c:613: Warning: 
+  Floating-point constant 36.297971966901294 is not represented exactly. Will use 0x1.22623f2067ba1p5.
+  (warn-once: no further messages from category 'parser:decimal-float' will be emitted)
+[wp] Running WP plugin...
+[wp] Warning: Missing RTE guards
+[wp] 37 goals scheduled
+[wp] Proved goals:   39 / 39
+  Terminating:       1
+  Unreachable:       1
+  Qed:              31 (0.83ms-37ms-438ms)
+  Alt-Ergo 2.6.2:    4 (90ms-14.9s-41.9s)
+  CVC5 :             1 (1.7s)
+  Z3 4.16.0:         1 (53ms)
