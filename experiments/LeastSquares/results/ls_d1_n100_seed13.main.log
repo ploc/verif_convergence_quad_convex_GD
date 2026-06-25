@@ -1,0 +1,12 @@
+[kernel] Parsing ls_d1_n100_seed13.c (with preprocessing)
+[kernel:parser:decimal-float] ls_d1_n100_seed13.c:154: Warning: 
+  Floating-point constant 0.0074905422446406057 is not represented exactly. Will use 0x1.eae671f854664p-8.
+  (warn-once: no further messages from category 'parser:decimal-float' will be emitted)
+[wp] Running WP plugin...
+[wp] Warning: Missing RTE guards
+[wp] 19 goals scheduled
+[wp] Proved goals:   21 / 21
+  Terminating:       1
+  Unreachable:       1
+  Qed:              12 (10ms-3ms-16ms)
+  Alt-Ergo 2.6.2:    7 (42ms-507ms-1.2s)
