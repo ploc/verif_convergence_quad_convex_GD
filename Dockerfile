@@ -52,6 +52,6 @@ RUN opam install -y why3=1.7.2 frama-c=30.0 alt-ergo=2.6.2 z3
 RUN git clone https://github.com/cvc5/cvc5.git
 RUN cd cvc5; ./configure.sh --auto-download; cd build; make; sudo make install 
 
-RUN why3 config detect
+RUN eval $(opam env); why3 config detect
 
 WORKDIR /workspace
